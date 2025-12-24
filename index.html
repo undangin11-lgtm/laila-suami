@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff0f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Cover awal */
+    #cover {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-color: #fff0f5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 1s ease;
+      z-index: 2;
+    }
+
+    #cover img {
+      width: 80%;
+      max-width: 300px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      animation: slideDown 1s ease;
+    }
+
+    #cover input {
+      padding: 12px 15px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      width: 80%;
+      max-width: 250px;
+      text-align: center;
+      outline: none;
+    }
+
+    #cover button {
+      padding: 12px 25px;
+      font-size: 18px;
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    #cover button:hover { background-color: #ff1493; }
+
+    /* Video */
+    #video {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease;
+      z-index: 1;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Cover -->
+  <div id="cover">
+    <img src="https://i.ibb.co/album-cover.jpg" alt="Cover Undangan">
+    <input type="text" id="namaTamu" placeholder="Masukkan nama Anda">
+    <button onclick="mulaiUndangan()">Buka Undangan</button>
+  </div>
+
+  <!-- Video -->
+  <video id="video" autoplay playsinline>
+    <source src="https://drive.google.com/uc?export=download&id=1o3wN0Muif1M7giFV-B7fZ_tLGU7J4VM6" type="video/mp4">
+    Browser Anda tidak mendukung video.
+  </video>
+
+  <script>
+    function mulaiUndangan() {
+      const nama = document.getElementById('namaTamu').value.trim();
+      if (!nama) {
+        alert("Tolong masukkan nama Anda!");
+        return;
+      }
+
+      // Fade out cover
+      const cover = document.getElementById('cover');
+      cover.style.opacity = 0;
+
+      // Setelah transisi selesai, sembunyikan cover
+      setTimeout(() => { cover.style.display = 'none'; }, 1000);
+
+      // Tampilkan video dengan fade in
+      const video = document.getElementById('video');
+      video.style.opacity = 1;
+      video.play();
+
+      // Ubah judul halaman
+      document.title = `Undangan untuk ${nama}`;
+    }
+  </script>
+
+</body>
+</html>
